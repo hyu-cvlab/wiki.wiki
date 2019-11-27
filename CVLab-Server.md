@@ -95,7 +95,7 @@ PyCharm의 Professional버전은 remote debugger를 사용할 수 있습니다. 
 
 0. 도커 컨테이너에 ssh를 사용하여 접속합니다.
 1. `apt install openssh-server`를 실행하여 ssh server를 설치합니다.
-2. `/etc/ssh/sshd_config` 파일에서 Port부분을 개인 포트번호로 바꾸고 주석을 해제합니다
+2. `/etc/ssh/sshd_config` 파일에서 Port부분을 8888로 바꾸고 주석을 해제합니다
 3. `/etc/init.d/ssh start`를 실행하여 ssh server를 실행합니다.
 4. 도커 컨테이너의 접속을 해제하고 ssh를 실행할 때 `-L 개인포트:localhost:개인포트`를 추가하여 ssh 접속을 포워딩하세요.
 5. 로컬에서 `ssh localhost -p 개인포트 -l root`를 실행해서 접속할 수 있어야합니다.
@@ -113,6 +113,8 @@ PyCharm의 Professional버전은 remote debugger를 사용할 수 있습니다. 
 ### (방문자) Jupyter notebook 사용하기
 
 Jupyter notebook은 연구에 적합한 interactive 환경을 제공합니다. 서버에서 만들어진 컨테이너는 특정 포트가 열려있어 `8888`을 포워딩 하고 있어 학교 외부에서도 jupyter notebook을 사용할 수 있습니다. 학교내부망에서는 `서버주소:개인포트`로 주피터 노트북에 접속할 수 있습니다. 학교 외부에서는 `ssh 서버주소 -l guest -p 서버포트 -L 개인포트:localhost:개인포트`를 실행한 후 `localhost:개인포트`에 접속해서 jupyter notebook을 사용할 수 있습니다. 개인 포트는 관리자에게 물어보세요.
+
+***방문자는 도커 컨테이너는 포트가 하나밖에 열려있지 않기 때문에 ssh서버나 jupyter notebook을 동시에 실행할 수는 없습니다.***
 
 ### (방문자) 파일 전송하기
 
