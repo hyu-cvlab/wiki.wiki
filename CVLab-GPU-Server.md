@@ -1,8 +1,68 @@
-# CVLab Server
+# CVLab GPU Server
+
+## GPU Server
+
+CVLab Server는 산학기술관에 위치한 워크스테이션으로 지정된 주소로 접속할 수 있습니다.
+학교 외부에서는 지정된 포트외에서는 접근할 수 없습니다.
+지정된 주소와 포트는 관리자에게 문의하여 확인해주세요.
+
+서버의 사양은 다음과 같습니다.
+```
+Processor: Intel(R) Xeon(R) Silver 4110 @ 2.10GHz x2
+Memory: 128GB
+GPU: TITAN Xp vram 12GB x8
+Disk: 
+    /: 500GB SSD
+    /data: 4TB HDD
+```
+
+### 계정과 관리자 정책
+
+연구실 사용자는 사용에 제한이 없는 관리자 계정을 발급받을 수 있습니다. 새로 계정을 생성하려면 서버 관리자에게 문의해주세요.
+
+### 저장공간 정책
+
+유저 홈 디렉토리`/home/$USER`는 SSD위에 위치하기 때문에 용량이 크게 자유롭지 않습니다. 따라서 데이터세트나 네트워크 체크포인트의 경우에는 데이터 디렉토리`/data`에 저장하면 됩니다.
+
+일괄성을 위해 `/data/$USER` 디렉토리를 생성하신 후 `~/datasets` 와 같이 링킹을 하셔 사용하시면 되겠습니다.
+```
+ln -s /data/$USER ~/datasets
+```
+
+다수가 사용할 수 있는 공유 데이터나 일반적으로 사용되는 커다란 데이터세트의 경우 공유 데이터 디렉토리`/data/shared` 에 저장할 수 있습니다. 먼저 데이터세트를 받기전에 다른 사람의 데이터세트들과 공유 데이터 디렉토리를 확인하시어 중복되지 않도록 부탁드립니다.
+
+워크스페이스 디렉토리`/data/*-workspace`는 방문자 도커 계정을 위한 데이터 디렉토리로 임의로 삭제하시거나 수정하시지 마세요.
+
+### GPU 사용 정책
+
+다수의 사용자가 같이 사용하는 서버이니 자원을 사용할 때 주의하세요. 또한 자원을 점유할때 서버 사용기록`googledrive://연구실 장비, 네트워크 관련/딥러닝 서버 사용 일지`에 기록해주세요.
+
+스크립트를 실행할때 특정 GPU만 활성시키는 방법은 다음과 같습니다.
+```
+CUDA_VISIBLE_DEVICES=0 python main.py               # 0번 GPU 활성화
+CUDA_VISIBLE_DEVICES=6,7 python main.py --dataset ~ # 6, 7번 GPU 활성화
+```
+
+GPU가 점유중인지는 `nvidia-smi`로 확인하거나 `서버주소:8866` 으로 확인할 수 있습니다.
+
+### 학교 외부에서 연구실 개인 컴퓨터로 접속
+
+학교 외부에서는 학교 내부의 네트워크를 제한적 환경에서만 이용할 수 있습니다.
+포트포워드를 사용해서 학교 외부에서 연구실 서버로, 연구실 서버에서 연구실 개인 컴퓨터로 두번에 걸쳐 접속할 수 있습니다.
+
+연구실에서 사용하는 공유기에서 포트포워드를 설정한다면 해당 공유기의 외부 IP 주소(고정 IP)와 해당 포트로 서버에서 연구실 공유기로 접근이 가능합니다.
+```
+LOCAL>> ssh $SERVER_IP -p 8022
+SERVER>> ssh $LAB_IP -p $USER_PORT
+USERPC@LAB>> 
+```
 
 ## Guest Docker Container
 
-CVLab Server에서는 Guest user를 위해 docker container를 제공합니다. 현재는 `nvidia/cuda:10.1-cudnn7-devel-ubuntu18.04` 이미지를 사용하고 있습니다. 해당 이미지는 CUDA10.1, cudnn7을 기본으로 제공하지만 각 컨테이너 내부에서 cudatoolkit, cudnn 패키지를 설치하여 원하는 CUDA, cudnn 버전을 맞출 수 있습니다.
+CVLab Server에서는 Guest user를 위해 docker container를 제공합니다.
+해당 기능은 연구실 외부 인원(학부생, 인턴 등)의 서버 접속을 위해 제공되는 기능입니다.
+
+현재는 `nvidia/cuda:10.1-cudnn7-devel-ubuntu18.04` 이미지를 사용하고 있습니다. 해당 이미지는 CUDA10.1, cudnn7을 기본으로 제공하지만 각 컨테이너 내부에서 cudatoolkit, cudnn 패키지를 설치하여 원하는 CUDA, cudnn 버전을 맞출 수 있습니다.
 
 ### (관리자) 도커 설치하기
 
