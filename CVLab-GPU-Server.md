@@ -57,6 +57,32 @@ SERVER>> ssh $LAB_IP -p $USER_PORT
 USERPC@LAB>> 
 ```
 
+### PyCharm, JupyterNotebook 사용하기
+
+PyCharm의 Professional버전은 remote debugger를 사용할 수 있습니다. 이는 서버의 자원을 로컬환경에서 디버깅 할 수 있음을 의미합니다. 다음을 사용하기 위해서는 PyCharm에서 아래의 과정을 순서대로 진행하세요.
+
+*PyCharm에서 설정*
+1. `Preferences - Project Interpreter - Add`를 눌러 새 인터프리터 추가 다이얼로그를 띄우십시오.
+2. 오른쪽 목록에서 `SSH Interpreter`를 선택하세요.
+3. Host에 `서버주소`, Port에 `8022`, Username에 `$USER`를 각각 입력하세요.
+4. Password를 입력하세요.
+5. Interpreter를 선택하세요. 기본 파이썬이나 conda 파이썬등 자신이 설치한 파이썬 파이너리를 선택하면 됩니다.
+6. 원하는 프로젝트에서 해당 Interpreter를 선택하면 서버에서 디버깅을 할 수 있습니다.
+
+*이 연결은 ssh를 8022포트로 사용하므로 학교 외부에서도 사용할 수 있습니다.*
+
+*Jupyter Notebook 설정*
+Jupyter notebook은 연구에 적합한 interactive 환경을 제공합니다. 서버포트는 공용이므로 기본으로 제공되는 `8888`보다 `7777`이나 `7888`같은 다른 포트를 사용하시는걸 권장합니다.
+
+학교 내부에서 접속할때는 모든 포트를 자유롭게 사용할 수 있지만 학교 외부에서 접속할때는 8022를 제외한 포트는 사용할 수 없습니다. 따라서 만약 `7777`로 열린 jupyter notebook에 학교외부에서 접속하기 위해서는 ssh foward를 사용해야합니다.
+
+다음 명령에서 `-L`이 `7777`포트를 `localhost:7777`로 포워딩하는 옵션입니다.
+```
+ssh $USER@$SERVER_IP -p 8022 -L 7777:localhost:7777
+```
+
+이렇게 접속하고 나면 `localhost:7777`로 학교 외부에서도 노트북을 접속할 수 있습니다.
+
 ## Guest Docker Container
 
 CVLab Server에서는 Guest user를 위해 docker container를 제공합니다.
