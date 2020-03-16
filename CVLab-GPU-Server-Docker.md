@@ -88,18 +88,49 @@ guest계정의 비밀번호는 관리자에게 안내받을 수 있습니다. gu
 
 Docker continaer에 접속하면 `nvidia-smi`명령어를 사용하여 어떤 GPU가 사용중인지를 확인할 수 있습니다. GPU를 사용하기 전에 사용하려는 GPU가 비어있는지 먼저 확인하세요. `서버주소:8866` 포트에 접속하면 GUI환경에서 어떤 GPU가 사용중인지를 확인할 수 있습니다. 만약 학교 외부에서 이 페이지를 보고싶다면 먼저 `ssh 서버주소 -l guest -p 서버포트 -L 8866:localhost:8866`을 실행한 후 `localhost:8866`에 접속해서 해당 페이지를 확인할 수 있습니다.
 
+### (방문자) SSH 연결하기
+
+많은 개발 도구들이 SSH기반의 원격 개발 환경을 지원합니다. 하지만 Docker container안에 제한된 환경에서의 ssh 접속은 조금 까다롭습니다. 먼저 방문자는 자신의 컨테이너 안에서 ssh server를 설치해야합니다.
+```
+apt install openssh-server -y
+```
+
+설치 후 Root Login을 위해서 설정파일`/etc/ssh/sshd_config`을 수정해주어야합니다. 아래 항목을 찾아 yes로 바꿔주세요.
+```
+# PermitRootLogin prohibit-password
+PermitRootLogin yes
+```
+설정을 완료한 후 SSH서비스를 재시작합니다.
+```
+service ssh restart
+```
+
+이제 컨테이너 안에서 자기자신`localhost`로 연결할 수 있는지 테스트 해봅니다.
+```
+ssh root@localhost
+```
+
+관리자 패스워드는 아래의 명령어로 바꿀 수 있습니다.
+```
+passwd root
+```
+
+기본 ssh port인 22는 각각 개인포트번호로 매핑되어있습니다. 별도의 문서에서 확인해주세요. 이렇게 매핑된 포트를 포워딩하여 개발도구에 연결할 수 있습니다.
+
+먼저 로컬 환경에서 ssh를 통해 도커 컨테이너에 연결합니다. 이떄 `-L`옵션을 사용해서 포워딩을 해주셔야합니다.
+```
+ssh guest@$SERVER_IP -p $SERVER_PORT -L $USER_PORT:localhost:$USER_PORT
+```
+이렇게 SSH에 접속하고 나면 새 터미널에서 아래의 명령으로 바로 컨테이너에 접속할 수 있어야합니다.
+```
+ssh root@localhost -p $USER_PORT
+```
+
 ### (방문자) PyCharm 사용하기
 
-PyCharm의 Professional버전은 remote debugger를 사용할 수 있습니다. 이는 서버의 자원을 로컬환경에서 디버깅 할 수 있음을 의미합니다. 다음을 사용하기 위해서는 PyCharm에서 아래의 과정을 순서대로 진행하세요.
+PyCharm의 Professional버전은 Remote Debugger를 사용할 수 있습니다. 이는 서버의 자원을 로컬환경에서 디버깅 할 수 있음을 의미합니다. 다음을 사용하기 위해서는 PyCharm에서 아래의 과정을 순서대로 진행하세요.
 
-*도커 컨테이너 내부에서 ssh-server 실행*
-
-0. 도커 컨테이너에 ssh를 사용하여 접속합니다.
-1. `apt install openssh-server`를 실행하여 ssh server를 설치합니다.
-2. `/etc/ssh/sshd_config` 파일에서 Port부분을 8888로 바꾸고 주석을 해제합니다
-3. `/etc/init.d/ssh start`를 실행하여 ssh server를 실행합니다.
-4. 도커 컨테이너의 접속을 해제하고 ssh를 실행할 때 `-L 개인포트:localhost:개인포트`를 추가하여 ssh 접속을 포워딩하세요.
-5. 로컬에서 `ssh localhost -p 개인포트 -l root`를 실행해서 접속할 수 있어야합니다.
+PyCharm에서 Remote Debugging을 위해서는 SSH연결이 필요합니다. 위에 **SSH 연결하기** 항목을 먼저 따라해주세요.
 
 *PyCharm에서 설정*
 1. `Preferences - Project Interpreter - Add`를 눌러 새 인터프리터 추가 다이얼로그를 띄우십시오.
