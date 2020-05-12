@@ -3,7 +3,7 @@
 CVLab Server에서는 Guest user를 위해 docker container를 제공합니다.
 해당 기능은 연구실 외부 인원(학부생, 인턴 등)의 서버 접속을 위해 제공되는 기능입니다.
 
-현재는 `nvidia/cuda:10.1-cudnn7-devel-ubuntu18.04` 이미지를 사용하고 있습니다. 해당 이미지는 CUDA10.1, cudnn7을 기본으로 제공하지만 각 컨테이너 내부에서 cudatoolkit, cudnn 패키지를 설치하여 원하는 CUDA, cudnn 버전을 맞출 수 있습니다.
+현재는 `nvidia/cuda:10.1-cudnn7-devel-ubuntu18.04` 이미지를 사용하고 있습니다. 해당 이미지는 CUDA10.1, cudnn7을 기본으로 제공하지만 각 컨테이너 내부에서 cudatoolkit, cudnn 패키지를 설치하여 원하는 CUDA, cudnn 버전을 맞출 수 있습니다 (하지만 어떤 side effect를 유발할지 모르기 때문에 별도로 관리자에게 문의해주세요).
 
 ### (관리자) 도커 설치하기
 
