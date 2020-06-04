@@ -15,6 +15,7 @@ GPU: TITAN Xp vram 12GB x8
 Disk: 
     /: 500GB SSD
     /data: 4TB HDD
+Power: 2000W x2
 ```
 
 ### 계정과 관리자 정책
