@@ -7,17 +7,6 @@ CVLab Server는 산학기술관에 위치한 워크스테이션으로 학교외�
 
 만약 학교 외부에서 지정된 포트외 다른 포트를 사용하고자 한다면 한양대학교 정포통신처에서 제공하는 [VPN](vpn.hanyang.ac.kr) 서비스를 이용할 수 있습니다.
 
-서버의 사양은 다음과 같습니다.
-```
-Processor: Intel(R) Xeon(R) Silver 4110 @ 2.10GHz x2
-Memory: 128GB (16GB x8)
-GPU: TITAN Xp vram 12GB x8
-Disk: 
-    /: 500GB SSD
-    /data: 4TB HDD
-Power: 2000W x2
-```
-
 ### 계정과 관리자 정책
 
 연구실 사용자는 사용에 제한이 없는 관리자 계정을 발급받을 수 있습니다. 새로 계정을 생성하려면 서버 관리자에게 문의해주세요.
@@ -108,4 +97,23 @@ ssh $USER@$SERVER_IP -p $SERVER_PORT-L 7777:localhost:7777
 
 `scp -P $SERVER_PORT {보낼 위치} $USER@$SERVER_IP:{가져올 위치}`
 
+
+## Spec
+
+서버의 사양은 다음과 같습니다.
+
+```
+Processor: Intel(R) Xeon(R) Silver 4110 8C16T 11MB @ 2.10GHz x2
+Board: C621 chipset GIGABYTE
+Memory: 128GB (2133MHz PC3 17000 ECC REG 16GB x8)
+GPU: TITAN Xp vram 12GB x8
+Network: 10Gb/s BASE-T LAN ports x2 (using single 100Mb/s)
+Disk: 
+    /: 480GB SSD (Intel S4500 Series 2.5" SATA 6Gb/s TLC x1)
+    /data: 3.6TB HDD (900GB 2.5" 10000rpm SAS 128M x4)
+Power: 2000W x2 (redundant 80 PLUS)
+    - CPU: 205W x2
+    - GPU: 250W x8
+    
+```
 
