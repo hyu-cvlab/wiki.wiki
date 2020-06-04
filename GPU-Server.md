@@ -9,7 +9,7 @@ CVLab Server는 산학기술관에 위치한 워크스테이션으로 지정된 
 서버의 사양은 다음과 같습니다.
 ```
 Processor: Intel(R) Xeon(R) Silver 4110 @ 2.10GHz x2
-Memory: 128GB
+Memory: 128GB (16GB x8)
 GPU: TITAN Xp vram 12GB x8
 Disk: 
     /: 500GB SSD
