@@ -4,6 +4,6 @@ Server
 - [Server Docker](Server-Docker)
 - [Server Spec](Server#spec)
 
-Utility
-- [Using IDE on Server](Server#서버에서-pycharm-jupyternotebook-사용하기)
-- [Using SSH on Server for Guest](Server-Docker#방문자-ssh-연결하기)
+Guest
+- [Using SSH](Server-Docker#방문자-ssh-연결하기)
+- [Using IDE](Server-Docker#방문자-pycharm-사용하기)
