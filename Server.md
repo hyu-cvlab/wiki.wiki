@@ -13,7 +13,7 @@ CVLab Server는 산학기술관에 위치한 워크스테이션으로 학교외�
 
 ### 저장공간 정책
 
-유저 홈 디렉토리`/home/$USER`는 SSD위에 위치하기 때문에 용량이 크게 자유롭지 않습니다. 따라서 데이터세트나 네트워크 체크포인트의 경우에는 데이터 디렉토리`/data`에 저장하면 됩니다.
+유저 홈 디렉토리`/home/$USER`는 SSD위에 위치하기 때문에 용량이 크게 자유롭지 않습니다. 따라서 데이터세트나 네트워크 체크포인트의 경우에는 데이터 디렉토리`/data`나 `/data2/`에 저장하면 됩니다.
 
 일괄성을 위해 `/data/$USER` 디렉토리를 생성하신 후 `~/datasets` 와 같이 링킹을 하셔 사용하시면 되겠습니다.
 ```
@@ -21,6 +21,32 @@ ln -s /data/$USER ~/datasets
 ```
 
 다수가 사용할 수 있는 공유 데이터나 일반적으로 사용되는 커다란 데이터세트의 경우 공유 데이터 디렉토리`/data/shared` 에 저장할 수 있습니다. 먼저 데이터세트를 받기전에 다른 사람의 데이터세트들과 공유 데이터 디렉토리를 확인하시어 중복되지 않도록 부탁드립니다.
+
+#### 저장공간 확인
+
+`df -h` 명령어를 통해 다음과 같이 서버 전체 저장공간의 용량을 확인할 수 있습니다. 
+```
+Filesystem      Size  Used Avail Use% Mounted on
+udev             63G     0   63G   0% /dev      
+tmpfs            13G  2.7M   13G   1% /run      
+/dev/sda2       439G  357G   61G  86% /         
+tmpfs            63G  9.1M   63G   1% /dev/shm  
+tmpfs           5.0M  4.0K  5.0M   1% /run/lock 
+tmpfs            63G     0   63G   0% /sys/fs/cgroup    
+/dev/loop0       56M   56M     0 100% /snap/core18/2066 
+/dev/loop1       45M   45M     0 100% /snap/aria2c/9    
+/dev/loop2      111M  111M     0 100% /snap/cmake/912   
+/dev/loop4      100M  100M     0 100% /snap/core/11316  
+/dev/loop3      100M  100M     0 100% /snap/core/11187  
+/dev/loop5      111M  111M     0 100% /snap/cmake/888   
+/dev/loop6       56M   56M     0 100% /snap/core18/2074 
+/dev/sdc        3.6T  890G  2.6T  26% /data2            
+/dev/sdb1       2.0T  1.8T   88G  96% /data             
+tmpfs            13G     0   13G   0% /run/user/0       
+tmpfs            13G     0   13G   0% /run/user/1014    
+tmpfs            13G     0   13G   0% /run/user/1000
+```
+유저 홈 디렉토리 `/home/&USER`가 위치하는 루트(`/`) 디렉토리의 용량을 확인한 뒤, 부족한 경우에는 불필요한 파일들을 삭제하시거나, `/data/&USER`나 `/data2/&USER` 디렉토리로 이동해주시면 되겠습니다.
 
 ##### 별도의 특별한 저장공간
 
@@ -45,7 +71,7 @@ GPU가 점유중인지는 `nvidia-smi`로 확인하거나 `서버주소:8866` �
 
 ### 네트워크
 
-서버는 학교 내부의 인트라넷에 독립된 망에 연결되어있습니다. 학내에서는 접속이 자유롭지만, 학교외부에서는 지정된 포트 이외는 사용할 수 없습니다. 이를 사용하기 위해서는 ssh forward를 이용해 터널링을 해야합니다. 관련 항목을 확인하고 사용해주세요.
+서버는 학교 내부의 인트라넷에 독립된 망에 연결되어있습니다. 학내에서는 접속이 자유롭지만, 학교 외부에서는 지정된 포트 이외는 사용할 수 없습니다. 이를 사용하기 위해서는 VPN을 사용하여 접속해야 합니다. 관련 항목을 확인하고 사용해주세요.
 
 자세한 서버 네트워크 설정 정보는 [해당 문서](https://docs.google.com/document/d/15G1Xq5sblB-nKtnvMWoVshdbo5NvA7RN8vywxd-ubIg/edit)를 확인해주세요.
 
